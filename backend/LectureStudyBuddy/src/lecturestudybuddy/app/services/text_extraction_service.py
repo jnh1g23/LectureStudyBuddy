@@ -19,7 +19,6 @@ class TextExtractionService:
                     for shape in slide.shapes:
                         if hasattr(shape, "text"):
                             extractedText += shape.text
-            
             return extractedText
         except:
             raise ExtractionException("There was an issue extracting the text from the file you provided")

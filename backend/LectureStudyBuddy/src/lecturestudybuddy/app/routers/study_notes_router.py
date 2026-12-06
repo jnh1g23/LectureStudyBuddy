@@ -24,4 +24,3 @@ async def extractStudyNotes(file: UploadFile) -> TextExtractionResponse:
                         "extractedText": None,
                         "validationErrors" : [e]
                         })
-        

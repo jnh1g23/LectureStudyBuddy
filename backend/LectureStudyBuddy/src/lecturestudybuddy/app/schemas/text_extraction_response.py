@@ -1,6 +1,4 @@
 from pydantic import BaseModel
-
-class TextExtractionResponse(BaseModel):
-    success: bool
+from lecturestudybuddy.app.schemas.crud_response import CrudResponse
+class TextExtractionResponse(CrudResponse):
     extractedText: str | None
-    validationErrors: list[str] | None
