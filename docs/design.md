@@ -23,46 +23,35 @@ flowchart LR
 
 ## 4. Data
 ### Tables
-User Login Details - UserID, User email, username, password (Hashed)
 Exported Summaries - SummaryID, UserID, summary text
 Exported Flashcards - FlashCardID, FlashCardSetID, UserID, Flashcard Question, Flashcard Answers (List of string to allow selection of answer), answerIndex
 FlashCard Set - FlashCardSetID, UserID
 
 ### Data Objects
-CreateUserRequest - UserEmail, Username, password, createdbyuserId
-UpdateUserRequest - UserEmail, Username, password, updatedbyuserId
-UserObject - UserId, UserEmail, Username
-
-CreateSummaryRequest - UserId, plaintext
-SaveSummaryRequest - UserId, plaintext
-UpdateSummaryRequest - SummaryId, UserId, plaintext
+GenerateSummaryRequest - plaintext
+SaveSummaryRequest - plaintext
+UpdateSummaryRequest - SummaryId, plaintext
 SummaryResponse - Success (boolean), SummaryObject, ValidationErrors
 
-CreateFlashCardsRequest - UserId, plaintext
-SaveFlashCardRequest - UserId, FlashCardObject
-UpdateFlashCardRequest - FlashCardId, UserId, FlashCardObject
+CreateFlashCardsRequest - plaintext
+SaveFlashCardRequest - FlashCardObject
+UpdateFlashCardRequest - FlashCardId, FlashCardObject
 FlashCardResponse - Success (boolean), FlashCardObject, ValidationErrors
 ## 5. API endpoints
 | Method | Path | In | Out |
-|Get|/getCurrentUser||UserID|
-|Post|/createUser|CreateUserRequest|User Object|
-|Post|/updateUser|UpdateUserRequest|User Object|
-|Delete|/deleteUser|Guid|None|
-|Get|/createSummary|CreateSummaryRequest|SummaryResponse|
-|Post|/saveSummary|SaveSummaryRequest|SummaryResponse|
-|Post|/updateSummary|UpdateSummaryRequest|SummaryResponse|
-|Delete|/deleteSummary|Guid|None|
-|Get|/createFlashCards|CreateFlashCardsRequest|FlashCardsResponse|
-|Post|/saveFlashCard|SaveFlashCardRequest|FlashCardResponse|
-|Post|/updateFlashCard|UpdateFlashCardRequest|FlashCardResponse|
-|Delete|/deleteFlashCard|Guid|None|
+|Get|/users/current||Auth Token|
+|Post|/studyNotes/extract|ExtractStudyNotesRequest|ExtractionResponse|
+|Post|/summary/generate|GenerateSummaryRequest|SummaryResponse|
+|Post|/summary|SaveSummaryRequest|SummaryResponse|
+|Post|/summary/update|UpdateSummaryRequest|SummaryResponse|
+|Delete|/summary/{id}|Guid|None|
+|Post|/flashCards/create|CreateFlashCardsRequest|FlashCardsResponse|
+|Post|/flashCards|SaveFlashCardRequest|FlashCardResponse|
+|Post|/flashCards/update|UpdateFlashCardRequest|FlashCardResponse|
+|Delete|/flashCards/{id}|Guid|None|
 
 ## 6. Main flow
-### Summary Flow
-User logs in -> User inputs lecture slides -> If pdf, convert to string -> Then send it to gemini api with a preset prompt to generate summary. -> received by system then outputted to UI. -> User has a choice whether to save to db for future use or not.
-
-### FlashCard Flow
-User logs in -> User inputs lecture slides -> If pdf, convert to string -> Then send it to gemini api with a preset prompt to generate flashcards. -> received by system then outputted to UI. -> User has a choice whether to save to db for future use or not.
+User logs in -> User inputs lecture slides -> If pdf or pptx, convert to string -> User can choose between options to generate a summary and/or generate flashcards -> The request is then sent to gemini api with a predefined prompt -> Received back from gemini api and formatted and displayed to the UI -> User then has an option to save it to the DB for future use
 
 ## 7. Risks
 - Big files overload the preprocessoe
