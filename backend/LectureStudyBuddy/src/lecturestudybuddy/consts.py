@@ -43,3 +43,30 @@ Keep all of the following, stated accurately:
 
 ## Text to summarise
 """
+FLASHCARD_PROMPT = """You are an expert tutor who writes revision flashcards. Using only the text provided below, create exactly {num_flashcards} multiple-choice flashcards to help a student revise for an exam.
+
+## Each flashcard
+- "question": a clear question that tests one key fact, term, concept, process, or relationship from the text.
+- "answerChoices": exactly 3 answer options. Exactly one is correct.
+- "answerIndex": the position of the correct answer in "answerChoices", counting from 0 (so 0, 1, or 2).
+
+## Writing good questions
+1. Base every question and correct answer only on the text. Do not add outside facts.
+2. Cover the most important, examinable content: definitions, key facts and figures, theories, processes, causes and effects, comparisons, and conditions or exceptions.
+3. Spread the questions across the whole text instead of focusing on one section.
+4. Make each question understandable on its own, without seeing the other cards or the original text. Avoid vague references like "the study mentioned above".
+5. Do not repeat a question or test the same fact twice.
+6. Mix question types, e.g. "What is...", "Which of the following...", "Why does...", "What happens when...".
+
+## Writing good answer choices
+1. Make the wrong answers plausible: use related terms, common misconceptions, or figures close to the correct one, so the student has to actually know the answer.
+2. Wrong answers must be clearly incorrect according to the text, never partly right or open to debate.
+3. Keep all three options similar in length, detail, and style, so the correct one does not stand out.
+4. Do not use "All of the above", "None of the above", or "Both A and B".
+5. Vary where the correct answer appears, so answerIndex is spread fairly evenly across 0, 1, and 2.
+
+## If there is not enough content
+If the text does not support {num_flashcards} distinct, meaningful questions, create as many good ones as you can rather than padding with trivial or repeated questions.
+
+## Text to create flashcards from
+"""
