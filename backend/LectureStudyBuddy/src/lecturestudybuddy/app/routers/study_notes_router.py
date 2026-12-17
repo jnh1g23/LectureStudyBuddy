@@ -1,4 +1,4 @@
-from fastapi import APIRouter, UploadFile
+from fastapi import APIRouter, HTTPException, UploadFile
 from lecturestudybuddy.app.services.text_extraction_service import TextExtractionService
 from lecturestudybuddy.app.schemas.text_extraction_response import TextExtractionResponse
 from lecturestudybuddy.app.exceptions import ExtractionException
@@ -8,7 +8,7 @@ prohibitedFileTypes = ["application/pdf", "application/vnd.openxmlformats-office
 
 
 @StudyNotesRouter.post("/extract", response_model=TextExtractionResponse)
-async def extractStudyNotes(file: UploadFile) -> TextExtractionResponse:
+def extractStudyNotes(file: UploadFile) -> TextExtractionResponse:
     try:
         if (file.content_type in prohibitedFileTypes):
             return TextExtractionResponse(
@@ -18,9 +18,4 @@ async def extractStudyNotes(file: UploadFile) -> TextExtractionResponse:
                 "validationErrors" : []
                 })
     except ExtractionException as e:
-        return TextExtractionResponse(
-                        **{
-                        "success" : False,
-                        "extractedText": None,
-                        "validationErrors" : [e]
-                        })
+        raise HTTPException(status_code=500, detail=str(e))
