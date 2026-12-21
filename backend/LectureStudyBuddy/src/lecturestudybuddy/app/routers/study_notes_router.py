@@ -17,5 +17,7 @@ def extractStudyNotes(file: UploadFile) -> TextExtractionResponse:
                 "extractedText": TextExtractionService.ExtractTextFromFile(file),
                 "validationErrors" : []
                 })
+        else:
+            raise HTTPException(status_code=415, detail="Unable to extract due to unsupported file type.")
     except ExtractionException as e:
         raise HTTPException(status_code=500, detail=str(e))

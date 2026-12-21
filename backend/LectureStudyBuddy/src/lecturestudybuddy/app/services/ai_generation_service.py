@@ -10,7 +10,7 @@ class AIGenerationService:
         try:
             client = genai.Client(api_key=EnvUtil.get_gemini_api_key())
             
-            interaction = await client.interactions.create(
+            interaction = client.interactions.create(
                 model='gemini-3.5-flash-lite',
                 input=SUMMARY_PROMPT+extractedText,
                 response_format={
@@ -26,7 +26,7 @@ class AIGenerationService:
         try:
             client = genai.Client(api_key=EnvUtil.get_gemini_api_key())
             
-            interaction = await client.interactions.create(
+            interaction = client.interactions.create(
                 model='gemini-3.5-flash-lite',
                 input=FLASHCARD_PROMPT.format(num_flashcards=flashcard_request.numOfFlashcards)+flashcard_request.extractedText,
                 response_format={
