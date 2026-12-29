@@ -1,6 +1,8 @@
 from fastapi import UploadFile
 from pypdf import PdfReader
-from lecturestudybuddy.app.exceptions import ExtractionException
+from pypdf.errors import PdfReadError
+from zipfile import BadZipFile
+from lecturestudybuddy.app.exceptions import ExtractionException, CorruptFileException
 from pptx import Presentation
 import logging
 
@@ -22,6 +24,9 @@ class TextExtractionService:
                         if hasattr(shape, "text"):
                             extractedText += shape.text
             return extractedText
+        except (PdfReadError, BadZipFile) as e:
+            logger.exception(e)
+            raise CorruptFileException("The file provided is corrupted. Please try another file or try again.")
         except Exception as e:
-            logger.error(e)
+            logger.exception(e)
             raise ExtractionException("There was an issue extracting the text from the file you provided")

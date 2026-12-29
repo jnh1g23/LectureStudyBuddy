@@ -3,3 +3,6 @@ class ExtractionException(Exception):
 
 class AIGenerationException(Exception):
     pass
+
+class CorruptFileException(Exception):
+    pass

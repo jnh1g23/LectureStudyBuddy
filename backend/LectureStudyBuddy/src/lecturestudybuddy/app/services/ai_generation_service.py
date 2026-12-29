@@ -24,7 +24,7 @@ class AIGenerationService:
         
             return interaction.output_text
         except Exception as e:
-            logger.error(e)
+            logger.exception(e)
             raise AIGenerationException(f"There was an issue with creating a summary. Please try again later.")
 
     def get_flashcards(flashcard_request: FlashcardRequest) -> FlashcardSet:
@@ -43,5 +43,5 @@ class AIGenerationService:
         
             return FlashcardSet.model_validate_json(interaction.output_text)
         except Exception as e:
-            logger.error(e)
-            raise AIGenerationException(f"There was an issue with creating the flashcards. Please try again later. \n Error Message: {str(e)}")
+            logger.exception(e)
+            raise AIGenerationException(f"There was an issue with creating the flashcards. Please try again later.")
