@@ -4,9 +4,13 @@ from lecturestudybuddy.app.schemas.summary_response import SummaryResponse
 from lecturestudybuddy.app.schemas.flashcard_response import FlashcardSet, FlashcardRequest
 from lecturestudybuddy.consts import SUMMARY_PROMPT, FLASHCARD_PROMPT
 from lecturestudybuddy.app.utils.env_util import EnvUtil
+import logging
+
+logger = logging.getLogger(__name__)
 
 class AIGenerationService:
-    async def get_summary(extractedText : str) -> str:
+    
+    def get_summary(extractedText : str) -> str:
         try:
             client = genai.Client(api_key=EnvUtil.get_gemini_api_key())
             
@@ -20,9 +24,10 @@ class AIGenerationService:
         
             return interaction.output_text
         except Exception as e:
-            raise AIGenerationException(f"There was an issue with creating a summary. Please try again later. \n Error Message: {str(e)}")
+            logger.error(e)
+            raise AIGenerationException(f"There was an issue with creating a summary. Please try again later.")
 
-    async def get_flashcards(flashcard_request: FlashcardRequest) -> FlashcardSet:
+    def get_flashcards(flashcard_request: FlashcardRequest) -> FlashcardSet:
         try:
             client = genai.Client(api_key=EnvUtil.get_gemini_api_key())
             
@@ -38,4 +43,5 @@ class AIGenerationService:
         
             return FlashcardSet.model_validate_json(interaction.output_text)
         except Exception as e:
+            logger.error(e)
             raise AIGenerationException(f"There was an issue with creating the flashcards. Please try again later. \n Error Message: {str(e)}")

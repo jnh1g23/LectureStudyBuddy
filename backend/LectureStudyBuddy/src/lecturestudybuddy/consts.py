@@ -1,4 +1,5 @@
 GEMINI_API_KEY='GEMINI_API_KEY'
+LOG_LEVEL='LOG_LEVEL'
 SUMMARY_PROMPT= """You are an expert tutor who writes revision notes. Your task is to turn the text provided below into a clear, condensed revision summary that a student can use to prepare for an exam. The summary must be much shorter than the original, but it must not lose any detail the student could be examined on.
 
 ## What the student needs to keep
