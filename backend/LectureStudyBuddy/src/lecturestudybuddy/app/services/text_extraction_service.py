@@ -22,7 +22,8 @@ class TextExtractionService:
                 for i, slide in enumerate(pres.slides):
                     for shape in slide.shapes:
                         if hasattr(shape, "text"):
-                            extractedText += shape.text
+                            extractedText += shape.text+ "\n"
+                        extractedText += "\n"
             return extractedText
         except (PdfReadError, BadZipFile) as e:
             logger.exception(e)
