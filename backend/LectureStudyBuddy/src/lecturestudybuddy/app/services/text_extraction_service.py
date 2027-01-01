@@ -20,9 +20,10 @@ class TextExtractionService:
             elif (uploadedFile.content_type == "application/vnd.openxmlformats-officedocument.presentationml.presentation"):
                 pres = Presentation(uploadedFile.file)
                 for i, slide in enumerate(pres.slides):
+                    extractedText+= f"Slide {i+1}" + "\n"
                     for shape in slide.shapes:
                         if hasattr(shape, "text"):
-                            extractedText += shape.text+ "\n"
+                            extractedText += shape.text
                         extractedText += "\n"
             return extractedText
         except (PdfReadError, BadZipFile) as e:
