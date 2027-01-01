@@ -7,8 +7,7 @@ class FlashcardRequest(BaseModel):
 
 class Flashcard(BaseModel):
     question: str
-    answerChoices: list[str]
-    answerIndex: int
+    answer: str
 
 class FlashcardSet(BaseModel):
     flashcards: list[Flashcard]
