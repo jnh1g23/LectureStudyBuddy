@@ -1,4 +1,3 @@
-import { useState } from 'react'
 import { Flashcard } from './components'
 import './App.css'
 
@@ -8,8 +7,7 @@ function App() {
     <>
       <Flashcard
         question='How are you?'
-        answers={["Good", "Bad"]}
-        answerIndex={1}
+        answer='Good'
         />
     </>
   )

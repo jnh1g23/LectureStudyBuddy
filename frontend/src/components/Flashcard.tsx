@@ -2,17 +2,11 @@ import { useState } from "react";
 
 interface Props {
     question: string;
-    answers: string[];
-    answerIndex: number;
+    answer: string;
 }
 export const Flashcard = (props: Props) => {
-    const { question, answers } = props;
+    const { question, answer } = props;
     const [flipped, setFlipped] = useState(false);
-    const answerList = answers.map(answer => 
-        <li>
-            {answer}
-        </li>
-    )
 
     const flip = () => {
         setFlipped(!flipped);
@@ -22,7 +16,7 @@ export const Flashcard = (props: Props) => {
             <h1>Flashcard</h1>
             {flipped ? (
                 <div>
-                    <ul>{answerList}</ul>
+                    <span>{answer}</span>
                 </div>
             ) : (
                 <div>
